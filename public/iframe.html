@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Exchange volatility comparison</title>
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="./widget.js" data-register-only></script>
+    <script>
+      const widget = document.createElement('multi-exchange-realized-vol');
+      const params = new URLSearchParams(location.search);
+      for (const key of [
+        'symbol',
+        'exchanges',
+        'interval',
+        'window',
+        'theme',
+        'api-url',
+        'snapshot-url',
+      ]) {
+        if (params.has(key))
+          widget.setAttribute('data-' + key, params.get(key));
+      }
+      document.body.append(widget);
+    </script>
+  </body>
+</html>

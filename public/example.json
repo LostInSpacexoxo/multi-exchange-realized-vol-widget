@@ -1,0 +1,225 @@
+{
+  "synthetic": true,
+  "symbol": "BTC/USDT",
+  "interval": "1h",
+  "window": 24,
+  "limit": 100,
+  "exchanges": [
+    "gateio",
+    "kucoin",
+    "coinbase",
+    "hyperliquid",
+    "kraken",
+    "htx",
+    "binance",
+    "bybit",
+    "okx",
+    "bitget"
+  ],
+  "timestamp": "2026-01-01T00:00:00.000Z",
+  "candleEnd": "2026-01-01T00:00:00.000Z",
+  "rows": [
+    {
+      "exchange": "gateio",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95513.50309779732,
+      "metrics": {
+        "realized": 21.551471173173393,
+        "parkinson": 32.38724245385434,
+        "garmanKlass": 35.76266958554839,
+        "trueRange": 456.28626277440344,
+        "atr": 536.7817513242884,
+        "atrPct": 0.5619956696328807,
+        "rangePct": 0.47771911612037404
+      }
+    },
+    {
+      "exchange": "kucoin",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95496.98136247184,
+      "metrics": {
+        "realized": 22.14097029254607,
+        "parkinson": 33.8291682282173,
+        "garmanKlass": 37.4399864335388,
+        "trueRange": 462.15968319258536,
+        "atr": 565.5548481982504,
+        "atrPct": 0.592222748959582,
+        "rangePct": 0.48395213817114824
+      }
+    },
+    {
+      "exchange": "coinbase",
+      "market": "BTC/USD",
+      "bars": 100,
+      "close": 95451.96561879816,
+      "metrics": {
+        "realized": 25.689991882966495,
+        "parkinson": 36.506549918551336,
+        "garmanKlass": 39.99833916187194,
+        "trueRange": 561.5418765624199,
+        "atr": 598.9521342506202,
+        "atrPct": 0.6274906235484202,
+        "rangePct": 0.588297865761112
+      }
+    },
+    {
+      "exchange": "hyperliquid",
+      "market": "BTC-PERP",
+      "bars": 100,
+      "close": 95390.85150348388,
+      "metrics": {
+        "realized": 27.314360695090617,
+        "parkinson": 38.23716413326642,
+        "garmanKlass": 41.79972019699526,
+        "trueRange": 504.6326493000088,
+        "atr": 624.9019624567946,
+        "atrPct": 0.6550963248650442,
+        "rangePct": 0.5290157717918877
+      }
+    },
+    {
+      "exchange": "kraken",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95330.46753716022,
+      "metrics": {
+        "realized": 27.43009221821593,
+        "parkinson": 39.77738373149011,
+        "garmanKlass": 43.719969050401716,
+        "trueRange": 717.8019628712063,
+        "atr": 647.4996322803986,
+        "atrPct": 0.6792158362466864,
+        "rangePct": 0.7529617565249054
+      }
+    },
+    {
+      "exchange": "htx",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95287.44118498554,
+      "metrics": {
+        "realized": 24.90068890715159,
+        "parkinson": 39.958663716295355,
+        "garmanKlass": 44.50389754269306,
+        "trueRange": 686.0893502987892,
+        "atr": 656.6827633256651,
+        "atrPct": 0.6891598254284309,
+        "rangePct": 0.7200207517031073
+      }
+    },
+    {
+      "exchange": "binance",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95273.62028033737,
+      "metrics": {
+        "realized": 19.580036667004443,
+        "parkinson": 38.33785346822153,
+        "garmanKlass": 43.50311121124489,
+        "trueRange": 579.5797297319077,
+        "atr": 646.0719816503151,
+        "atrPct": 0.6781226322137062,
+        "rangePct": 0.6083318005829172
+      }
+    },
+    {
+      "exchange": "bybit",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95292.81057869163,
+      "metrics": {
+        "realized": 23.400682504592226,
+        "parkinson": 41.598141636461264,
+        "garmanKlass": 46.83253665828299,
+        "trueRange": 663.9522260045487,
+        "atr": 684.0060703825436,
+        "atrPct": 0.7177939933020443,
+        "rangePct": 0.6967495469726598
+      }
+    },
+    {
+      "exchange": "okx",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95339.72779621123,
+      "metrics": {
+        "realized": 25.382004198029502,
+        "parkinson": 43.359184844809334,
+        "garmanKlass": 48.63239575340787,
+        "trueRange": 784.020621800315,
+        "atr": 723.3006211799725,
+        "atrPct": 0.7586560586013297,
+        "rangePct": 0.8223440950829646
+      }
+    },
+    {
+      "exchange": "bitget",
+      "market": "BTC/USDT",
+      "bars": 100,
+      "close": 95401.4527020617,
+      "metrics": {
+        "realized": 26.685002557032465,
+        "parkinson": 45.39288084315199,
+        "garmanKlass": 50.89447424885534,
+        "trueRange": 670.4391143776302,
+        "atr": 749.6276617638894,
+        "atrPct": 0.785761265192652,
+        "rangePct": 0.7027556660708391
+      }
+    }
+  ],
+  "errors": [],
+  "consensus": {
+    "realized": {
+      "min": 19.580036667004443,
+      "median": 25.141346552590548,
+      "max": 27.43009221821593,
+      "tightest": "binance",
+      "widest": "kraken"
+    },
+    "parkinson": {
+      "min": 32.38724245385434,
+      "median": 39.05761859985582,
+      "max": 45.39288084315199,
+      "tightest": "gateio",
+      "widest": "bitget"
+    },
+    "garmanKlass": {
+      "min": 35.76266958554839,
+      "median": 43.6115401308233,
+      "max": 50.89447424885534,
+      "tightest": "gateio",
+      "widest": "bitget"
+    },
+    "trueRange": {
+      "min": 456.28626277440344,
+      "median": 621.7659778682282,
+      "max": 784.020621800315,
+      "tightest": "gateio",
+      "widest": "okx"
+    },
+    "atr": {
+      "min": 536.7817513242884,
+      "median": 646.7858069653569,
+      "max": 749.6276617638894,
+      "tightest": "gateio",
+      "widest": "bitget"
+    },
+    "atrPct": {
+      "min": 0.5619956696328807,
+      "median": 0.6786692342301963,
+      "max": 0.785761265192652,
+      "tightest": "gateio",
+      "widest": "bitget"
+    },
+    "rangePct": {
+      "min": 0.47771911612037404,
+      "median": 0.6525406737777886,
+      "max": 0.8223440950829646,
+      "tightest": "gateio",
+      "widest": "okx"
+    }
+  }
+}

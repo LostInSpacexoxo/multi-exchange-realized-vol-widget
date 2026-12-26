@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Volatility monitor · Exchange comparison</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f1f5f8;
+        color: #17263d;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      body.dark {
+        color-scheme: dark;
+        background: #09131f;
+        color: #ecf3fa;
+      }
+      main {
+        max-width: 1180px;
+        padding: 36px 20px;
+        margin: auto;
+      }
+      header,
+      form {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: clamp(23px, 4vw, 32px);
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      p {
+        margin: 4px 0 0;
+        color: #586e85;
+      }
+      .dark p {
+        color: #a3b6cd;
+      }
+      select,
+      button {
+        padding: 9px 12px;
+        border: 1px solid #8596a666;
+        border-radius: 8px;
+        font: inherit;
+        cursor: pointer;
+        background: transparent;
+        color: inherit;
+      }
+      option {
+        background: Canvas;
+        color: CanvasText;
+      }
+      button:hover {
+        border-color: currentColor;
+      }
+      a {
+        color: inherit;
+      }
+      footer {
+        margin: 16px 0;
+        font-size: 13px;
+        text-align: right;
+      }
+      @media (max-width: 600px) {
+        main {
+          padding: 18px 8px;
+        }
+        header {
+          margin: 0 6px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Volatility monitor</h1>
+          <p>Compare price movement across exchanges using closed candles.</p>
+        </div>
+        <form>
+          <select aria-label="Source" id="source">
+            <option value="api">Public API</option>
+            <option value="example">Synthetic example</option>
+          </select>
+          <button id="theme" type="button">Dark theme</button>
+        </form>
+      </header>
+      <div id="mount"></div>
+      <footer><a href="./iframe.html" id="embed">Open iframe view ↗</a></footer>
+    </main>
+    <script src="./widget.js" data-register-only></script>
+    <script>
+      const widget = document.createElement('multi-exchange-realized-vol');
+      const source = document.querySelector('#source');
+      const theme = document.querySelector('#theme');
+      const embed = document.querySelector('#embed');
+      function configure() {
+        const example = source.value === 'example';
+        if (example) widget.dataset.snapshotUrl = './example.json';
+        else delete widget.dataset.snapshotUrl;
+        const dark = document.body.classList.contains('dark');
+        widget.dataset.theme = dark ? 'dark' : 'light';
+        theme.textContent = dark ? 'Light theme' : 'Dark theme';
+        embed.href =
+          './iframe.html?theme=' +
+          widget.dataset.theme +
+          (example ? '&snapshot-url=./example.json' : '');
+      }
+      source.onchange = configure;
+      theme.onclick = () => {
+        document.body.classList.toggle('dark');
+        configure();
+      };
+      if (location.hash === '#example') source.value = 'example';
+      configure();
+      document.querySelector('#mount').append(widget);
+    </script>
+  </body>
+</html>
