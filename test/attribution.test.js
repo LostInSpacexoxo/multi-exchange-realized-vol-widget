@@ -72,7 +72,9 @@ const cases = [
     { status: 'ok', data: '1' },
     null,
     (r) =>
-      r.query.Signature && r.body['client-order-id']?.startsWith('AA8568bd0c'),
+      r.query.Signature &&
+      r.body.channel_code === 'AA8568bd0c' &&
+      r.body['client-order-id']?.startsWith('AA8568bd0c'),
   ],
   [
     'Binance',

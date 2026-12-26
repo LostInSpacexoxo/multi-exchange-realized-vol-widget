@@ -104,6 +104,24 @@ for (const exchange of exchanges)
     const rows = await readVenue(exchange, config, end, port);
     const call = calls.at(-1);
     assert.match(call.path, path);
+    for (const request of calls) {
+      const fields = [
+        ...Object.keys(request.headers),
+        ...Object.keys(request.query),
+        ...Object.keys(request.body),
+      ];
+      assert.ok(
+        !fields.some((k) =>
+          /authorization|key$|sign(ature)?$|passphrase/i.test(k),
+        ),
+      );
+    }
+    if (exchange === 'gateio')
+      assert.equal(call.headers['x-gate-channel-id'], 'gateapinode');
+    if (exchange === 'bitget')
+      assert.equal(call.headers['x-channel-api-code'], 'hbnni');
+    if (exchange === 'bybit')
+      assert.equal(call.headers['x-referer'], 'bybitapinode');
     for (const [k, v] of Object.entries(params)) assert.equal(call.query[k], v);
     if (exchange === 'hyperliquid')
       assert.deepEqual(call.body, {
