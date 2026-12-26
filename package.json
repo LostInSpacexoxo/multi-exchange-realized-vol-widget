@@ -28,7 +28,8 @@
     "lint": "eslint src public test scripts",
     "test": "npm run build && node --test test/*.test.js",
     "test:live": "npm run build && node test/live.js",
-    "verify:package": "npm run build && node scripts/verify-package.js"
+    "verify:package": "npm run build && node scripts/verify-package.js",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@siebly/htx-api": "1.2.1",
