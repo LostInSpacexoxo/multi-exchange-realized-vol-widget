@@ -101,6 +101,33 @@ test(
       .getByText('Unable to load snapshot.', { exact: false })
       .waitFor();
     assert.equal(await page.locator('main').isVisible(), false);
+    const saved = await collect(requests[0], end, async () => bars);
+    let staticReads = 0;
+    const manual = await listen(
+      t,
+      createServer((req, res) => {
+        if (req.url === '/saved.json') {
+          staticReads++;
+          res.setHeader('content-type', 'application/json');
+          res.end(JSON.stringify(saved));
+          return;
+        }
+        res.setHeader('content-type', 'text/html');
+        res.end(`<multi-exchange-realized-vol data-symbol="BTC/USDT" data-window="8" data-snapshot-url="./saved.json"></multi-exchange-realized-vol>
+      <script src="${base}/widget.js"></script>`);
+      }),
+    );
+    await page.route(manual + '/**', (route) => route.continue());
+    await page.goto(manual);
+    await page.locator('tbody tr').waitFor();
+    assert.equal(await page.locator('multi-exchange-realized-vol').count(), 1);
+    assert.match(
+      await page.locator('#source').innerText(),
+      /Static snapshot.*2026-01-01/,
+    );
+    assert.equal(await page.locator('#pair').innerText(), 'ETH/USDT');
+    assert.equal(staticReads, 1);
+    assert.equal(requests.length, 3);
     assert.deepEqual(errors, []);
   },
 );

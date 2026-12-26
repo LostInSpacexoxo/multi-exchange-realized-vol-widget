@@ -151,7 +151,13 @@
       this.controller?.abort();
     }
     attributeChangedCallback(name, oldValue, newValue) {
-      if (this.isConnected && name !== 'data-theme' && oldValue !== newValue)
+      // During custom-element upgrade attributes arrive before the first connection.
+      if (
+        this.controller &&
+        this.isConnected &&
+        name !== 'data-theme' &&
+        oldValue !== newValue
+      )
         this.refresh();
     }
     async refresh() {
